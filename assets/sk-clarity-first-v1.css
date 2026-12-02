@@ -1,0 +1,47 @@
+/* SYK Cyber Hub — clarity-first mobile navigation v1
+   Presentation-only layer. Keeps all original sections, data, and feature scripts intact. */
+body.sk-clarity-v1{--sk-clarity-line:rgba(103,214,231,.2)}
+body.sk-clarity-v1 .sk-start-here{position:relative;border:1px solid var(--sk-clarity-line);border-radius:22px;padding:clamp(18px,3vw,28px);background:linear-gradient(145deg,rgba(16,39,54,.92),rgba(13,21,36,.96));box-shadow:0 16px 40px rgba(0,0,0,.16)}
+body.sk-clarity-v1 .sk-start-head{margin-bottom:16px}
+body.sk-clarity-v1 .sk-start-kicker{letter-spacing:.12em}
+body.sk-clarity-v1 .sk-start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.sk-clarity-v1 .sk-start-link{min-width:0;min-height:92px;padding:14px;border:1px solid rgba(151,190,211,.16);border-radius:16px;background:rgba(5,13,24,.55);transition:transform .18s ease,border-color .18s ease}
+body.sk-clarity-v1 .sk-start-link:focus-visible{outline:3px solid #67d6e7;outline-offset:3px}
+body.sk-clarity-v1 .sk-start-link:hover{transform:translateY(-2px);border-color:rgba(103,214,231,.55)}
+body.sk-clarity-v1 .sk-start-link small{display:block;line-height:1.45}
+body.sk-clarity-v1 .sk-hero-actions a[href="#global-search"]{display:none!important}
+body.sk-clarity-v1 .category-toggle{min-width:116px}
+body.sk-clarity-v1 .sk-more-fab{max-width:124px}
+body.sk-clarity-v1 .sk-bottom-nav a,body.sk-clarity-v1 .sk-bottom-nav button{min-width:0}
+@media(max-width:700px){
+ body.sk-clarity-v1 .wrap{width:min(100% - 28px,620px)}
+ body.sk-clarity-v1 .top .nav{min-height:56px;gap:8px}
+ body.sk-clarity-v1 .brand{gap:8px;font-size:13px}
+ body.sk-clarity-v1 .brand .mark{width:36px;height:36px}
+ body.sk-clarity-v1 .news-nav-link{display:none!important}
+ body.sk-clarity-v1 .category-dock .dock-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+ body.sk-clarity-v1 .searchbox{min-width:0;width:100%}
+ body.sk-clarity-v1 .searchbox input{min-width:0;width:100%;font-size:14px}
+ body.sk-clarity-v1 .searchbox button{padding-inline:10px}
+ body.sk-clarity-v1 .sk-ultimate-hero{padding-block:22px}
+ body.sk-clarity-v1 .sk-hero-visual{display:none!important}
+ body.sk-clarity-v1 .sk-hero-copy{max-width:none}
+ body.sk-clarity-v1 .sk-hero-intro{max-width:42ch}
+ body.sk-clarity-v1 .sk-start-here{margin-top:16px;padding:17px 14px;border-radius:18px}
+ body.sk-clarity-v1 .sk-start-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.sk-clarity-v1 .sk-start-link{min-height:82px;padding:11px;border-radius:14px}
+ body.sk-clarity-v1 .sk-start-link b{font-size:14px}
+ body.sk-clarity-v1 .sk-start-link small{font-size:11px}
+ body.sk-clarity-v1 .trust-strip{display:none!important}
+ body.sk-clarity-v1 .sk-bottom-nav{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ body.sk-clarity-v1 main#tab-home{padding-bottom:108px}
+}
+@media(max-width:380px){
+ body.sk-clarity-v1 .category-toggle{min-width:94px;padding-inline:9px}
+ body.sk-clarity-v1 .brand small{font-size:9px}
+ body.sk-clarity-v1 .sk-start-grid{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.sk-clarity-v1 .sk-start-link{transition:none}
+ body.sk-clarity-v1 .sk-start-link:hover{transform:none}
+}
