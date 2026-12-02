@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070b13">
+<meta name="robots" content="noindex,nofollow">
+<title>SYK Cyber Command Center — Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#070b13;--panel:#101a29;--line:#2b455e;--text:#eef7ff;--muted:#a3b8ca;--cyan:#35e5ff;--violet:#9b82ff;--green:#5df2b0;--amber:#ffc76a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-bottom:100px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,"Noto Nastaliq Urdu",sans-serif;padding-bottom:100px;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}[hidden]{display:none!important}
+.skiplink{position:absolute;top:-200px;inset-inline-start:8px;background:var(--panel);color:var(--text);padding:10px}.skiplink:focus{top:8px;z-index:9}
+header,main{max-width:900px;margin:auto;padding:14px 16px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:900;color:var(--cyan)}.badge{color:var(--amber);border:1px solid var(--amber);border-radius:99px;padding:2px 10px;font-size:13px}
+.chip,.opt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:20px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(130deg,#122b3b,#1b1a39)}.hero div{flex:1 1 200px}h1{margin:0;font-size:clamp(25px,7vw,42px)}
+.core{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--cyan);border:2px solid var(--cyan);box-shadow:0 0 28px #21dfff55;animation:pulse 3s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.07)}}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+section{margin-top:26px}h2{font-size:21px}input{width:100%;min-height:48px;padding:8px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);font-weight:700}
+.grid{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card,.panel,.quiz{padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--panel);min-width:0}.card{animation:rise .3s both}.ico{font-size:26px;margin-inline-end:10px}.card h3{margin:8px 0 2px;font-size:17px}.card p{margin:0;color:var(--muted)}.tag{font-size:12px;color:var(--amber)}
+.panel{border-color:var(--violet)}.quiz{margin:0 0 12px}.opt{display:block;width:100%;margin:8px 0;text-align:start}.opt[aria-pressed="true"]{border-color:var(--green)}.opt.wrong{border-color:var(--amber)}
+.note{color:var(--muted);font-size:13px}
+nav{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));inset-inline:10px;max-width:520px;margin:auto;display:flex;justify-content:space-around;background:#0b1422;border:1px solid var(--line);border-radius:18px;padding:6px}nav a{color:var(--text);text-decoration:none;padding:8px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}
+.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center}
+.hdr-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.where{width:100%;order:3;font-size:13px;color:var(--cyan);margin-top:4px}
+.streak{font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 12px}
+.palette-btn{background:var(--panel)}
+nav a[aria-current="page"]{color:var(--cyan);font-weight:800;text-decoration:underline}
+dialog{border:0;padding:0;background:transparent;color:inherit;max-width:min(520px,92vw);width:100%}
+dialog::backdrop{background:#02050bcc}
+.pal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;max-height:80vh;overflow:auto}
+.pal input{margin-bottom:10px}
+.pal ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pal button{width:100%;text-align:start;background:#0d1826;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pal button[data-active="true"]{border-color:var(--cyan);outline:2px solid var(--cyan)}
+.more-wrap{text-align:center;margin-top:14px}
+.more-btn{background:var(--panel);border:1px solid var(--cyan);border-radius:14px;padding:10px 18px}
+.related{margin-top:16px;padding:14px;border:1px dashed var(--violet);border-radius:16px}
+.related h3{margin:0 0 8px;font-size:15px}
+.coach{position:fixed;z-index:15;bottom:96px;inset-inline:16px;max-width:360px;margin-inline:auto;background:var(--panel);border:1px solid var(--cyan);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #0007}
+.coach button{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" hidden><span class="core" aria-hidden="true">SYK</span><strong lang="en">CYBER COMMAND CENTER</strong><button type="button" class="chip" id="skip" data-en="Skip intro" data-ur="انٹرو چھوڑیں">انٹرو چھوڑیں</button></div>
+<a class="skiplink" href="#main"><span data-en="Skip to content" data-ur="مواد پر جائیں">مواد پر جائیں</span></a>
+<header><div class="hdr-row"><span class="brand">SYK CYBER HUB</span><span class="badge"><span data-en="Preview · demo content" data-ur="پری ویو · نمونہ مواد">پری ویو · نمونہ مواد</span></span><button type="button" class="chip palette-btn" id="paletteBtn" aria-haspopup="dialog" aria-controls="palette">⌘ <span data-en="Quick jump" data-ur="فوری رسائی">فوری رسائی</span></button><span class="streak" id="streak" hidden></span><button type="button" class="chip" id="lang" lang="en">English</button></div><p class="where" id="where" role="status" aria-live="polite"></p></header>
+<dialog id="palette" aria-label="Quick jump / فوری رسائی">
+ <div class="pal">
+  <div class="hdr-row" style="justify-content:space-between"><label for="palInput"><span data-en="Jump to a section" data-ur="کسی حصے پر جائیں">کسی حصے پر جائیں</span></label><button type="button" class="chip" id="palClose" aria-label="Close / بند کریں">✕</button></div>
+  <input id="palInput" type="search" autocomplete="off" dir="auto">
+  <ul id="palList" role="listbox"></ul>
+ </div>
+</dialog>
+<div class="coach" id="coach" hidden role="status">
+ <span data-en="New here? Tap ⌘ Quick jump anytime to find any section fast." data-ur="پہلی بار آئے ہیں؟ کسی بھی وقت ⌘ فوری رسائی دبا کر کوئی بھی حصہ فوراً تلاش کریں۔">پہلی بار آئے ہیں؟ کسی بھی وقت ⌘ فوری رسائی دبا کر کوئی بھی حصہ فوراً تلاش کریں۔</span>
+ <div><button type="button" class="chip" id="coachOk"><span data-en="Got it" data-ur="سمجھ گیا">سمجھ گیا</span></button></div>
+</div>
+<main id="main" tabindex="-1">
+<div class="hero" id="home"><span class="core" aria-hidden="true">SYK</span><div><h1><span data-en="Discover. Learn. Protect." data-ur="دریافت کریں۔ سیکھیں۔ محفوظ رہیں۔">دریافت کریں۔ سیکھیں۔ محفوظ رہیں۔</span></h1><p><span data-en="Android tips and online safety in one simple place." data-ur="اینڈرائیڈ ٹپس اور آن لائن حفاظت، ایک آسان جگہ پر۔">اینڈرائیڈ ٹپس اور آن لائن حفاظت، ایک آسان جگہ پر۔</span></p></div></div>
+<noscript><p class="panel">Language, search and challenges need JavaScript.</p></noscript>
+<section id="discover" aria-labelledby="h-discover"><h2 id="h-discover"><span data-en="Discover" data-ur="دریافت">دریافت</span></h2>
+<label for="q"><span data-en="Search these preview cards" data-ur="ان نمونہ کارڈز میں تلاش کریں">ان نمونہ کارڈز میں تلاش کریں</span></label>
+<input id="q" type="search" autocomplete="off" dir="auto">
+<div class="chips" role="group" aria-label="Category / زمرہ"><button type="button" class="chip" data-filter="all" aria-pressed="true"><span data-en="All" data-ur="سب">سب</span></button><button type="button" class="chip" data-filter="android" aria-pressed="false"><span data-en="Android" data-ur="اینڈرائیڈ">اینڈرائیڈ</span></button><button type="button" class="chip" data-filter="safety" aria-pressed="false"><span data-en="Safety" data-ur="حفاظت">حفاظت</span></button><button type="button" class="chip" data-filter="learn" aria-pressed="false"><span data-en="Learn" data-ur="سیکھیں">سیکھیں</span></button><button type="button" class="chip" data-filter="tools" aria-pressed="false"><span data-en="Tools" data-ur="ٹولز">ٹولز</span></button></div>
+<p class="note" id="count" role="status"></p>
+<ul class="grid"><li class="card" data-cat="android"><span class="ico" aria-hidden="true">📱</span><span class="tag"><span data-en="Sample" data-ur="نمونہ">نمونہ</span></span><h3><span data-en="Check app permissions" data-ur="ایپ کی اجازتیں چیک کریں">ایپ کی اجازتیں چیک کریں</span></h3><p><span data-en="Remove Location, Contacts or Microphone access that an app does not need." data-ur="جس ایپ کو لوکیشن، کانٹیکٹس یا مائیک کی ضرورت نہیں، اس کی اجازت بند کریں۔">جس ایپ کو لوکیشن، کانٹیکٹس یا مائیک کی ضرورت نہیں، اس کی اجازت بند کریں۔</span></p></li><li class="card" data-cat="safety"><span class="ico" aria-hidden="true">🛡️</span><span class="tag"><span data-en="Sample" data-ur="نمونہ">نمونہ</span></span><h3><span data-en="Stop before a strange link" data-ur="مشکوک لنک پر پہلے رکیں">مشکوک لنک پر پہلے رکیں</span></h3><p><span data-en="Read the real domain before you sign in or pay." data-ur="لاگ اِن یا ادائیگی سے پہلے اصل ڈومین پڑھیں۔">لاگ اِن یا ادائیگی سے پہلے اصل ڈومین پڑھیں۔</span></p></li><li class="card" data-cat="safety"><span class="ico" aria-hidden="true">🔑</span><span class="tag"><span data-en="Sample" data-ur="نمونہ">نمونہ</span></span><h3><span data-en="Never share an OTP" data-ur="OTP کسی کو نہ دیں">OTP کسی کو نہ دیں</span></h3><p><span data-en="A caller asking for your code is a warning sign." data-ur="کال پر کوڈ مانگنا خطرے کی علامت ہے۔">کال پر کوڈ مانگنا خطرے کی علامت ہے۔</span></p></li><li class="card" data-cat="learn"><span class="ico" aria-hidden="true">🧠</span><span class="tag"><span data-en="Sample" data-ur="نمونہ">نمونہ</span></span><h3><span data-en="Use a password manager" data-ur="پاس ورڈ مینیجر استعمال کریں">پاس ورڈ مینیجر استعمال کریں</span></h3><p><span data-en="Keep a different password for every account." data-ur="ہر اکاؤنٹ کا پاس ورڈ الگ رکھیں۔">ہر اکاؤنٹ کا پاس ورڈ الگ رکھیں۔</span></p></li><li class="card" data-cat="android"><span class="ico" aria-hidden="true">🔄</span><span class="tag"><span data-en="Sample" data-ur="نمونہ">نمونہ</span></span><h3><span data-en="Keep your phone updated" data-ur="فون اپڈیٹ رکھیں">فون اپڈیٹ رکھیں</span></h3><p><span data-en="Updates often fix security problems." data-ur="اپڈیٹس اکثر سیکیورٹی مسائل ٹھیک کرتی ہیں۔">اپڈیٹس اکثر سیکیورٹی مسائل ٹھیک کرتی ہیں۔</span></p></li><li class="card" data-cat="tools"><span class="ico" aria-hidden="true">⚡</span><span class="tag"><span data-en="Sample" data-ur="نمونہ">نمونہ</span></span><h3><span data-en="Save mobile data" data-ur="موبائل ڈیٹا بچائیں">موبائل ڈیٹا بچائیں</span></h3><p><span data-en="Turn on Data Saver in your phone or browser settings." data-ur="فون یا براؤزر کی سیٹنگ میں Data Saver آن کریں۔">فون یا براؤزر کی سیٹنگ میں Data Saver آن کریں۔</span></p></li></ul>
+<div class="more-wrap"><button type="button" class="more-btn" id="moreBtn"><span data-en="Load more sample cards" data-ur="مزید نمونہ کارڈز لوڈ کریں">مزید نمونہ کارڈز لوڈ کریں</span></button><div id="feedSentinel" aria-hidden="true"></div><p class="note" id="feedEnd" hidden><span data-en="That's all the demo cards for now." data-ur="ابھی کے لیے اتنے ہی نمونہ کارڈز ہیں۔">ابھی کے لیے اتنے ہی نمونہ کارڈز ہیں۔</span></p></div>
+<div class="related panel" id="related" hidden><h3><span data-en="You might also like" data-ur="آپ کو یہ بھی پسند آ سکتا ہے">آپ کو یہ بھی پسند آ سکتا ہے</span></h3><div class="chips" id="relatedList"></div></div>
+</section>
+<section id="drop" aria-labelledby="h-drop"><h2 id="h-drop"><span data-en="Today&#x27;s SK Drop" data-ur="آج کا SK ڈراپ">آج کا SK ڈراپ</span></h2><div class="panel"><span class="tag"><span data-en="Sample" data-ur="نمونہ">نمونہ</span></span><p id="dropText"></p><p class="note"><span data-en="Rotates daily through 7 sample tips, using the date on your device." data-ur="آپ کی ڈیوائس کی تاریخ سے 7 نمونہ ٹپس باری باری آتی ہیں۔">آپ کی ڈیوائس کی تاریخ سے 7 نمونہ ٹپس باری باری آتی ہیں۔</span></p></div></section>
+<section id="challenges" aria-labelledby="h-ch"><h2 id="h-ch"><span data-en="Cyber Safety Challenges" data-ur="سائبر سیفٹی چیلنج">سائبر سیفٹی چیلنج</span></h2><fieldset class="quiz" data-why-en="The domain is read from the right: secure.example.com is part of example.com." data-why-ur="ڈومین دائیں طرف سے پڑھا جاتا ہے: secure.example.com، example.com کا حصہ ہے۔"><legend><span data-en="Link Detective" data-ur="لنک جاسوس">لنک جاسوس</span> · <span data-en="Sample" data-ur="نمونہ">نمونہ</span></legend><p><span data-en="Your bank is example.com. Which address belongs to it?" data-ur="آپ کا بینک example.com ہے۔ کون سا پتہ اسی کا ہے؟">آپ کا بینک example.com ہے۔ کون سا پتہ اسی کا ہے؟</span></p><button type="button" class="opt" data-ok="0"><span data-en="example.com.login-check.net" data-ur="example.com.login-check.net">example.com.login-check.net</span></button><button type="button" class="opt" data-ok="1"><span data-en="secure.example.com" data-ur="secure.example.com">secure.example.com</span></button><p class="result" role="status"></p></fieldset><fieldset class="quiz" data-why-en="Contact the company yourself through its official app or website." data-why-ur="کمپنی سے خود اس کی آفیشل ایپ یا ویب سائٹ کے ذریعے رابطہ کریں۔"><legend><span data-en="OTP Call" data-ur="OTP کال">OTP کال</span> · <span data-en="Sample" data-ur="نمونہ">نمونہ</span></legend><p><span data-en="A caller says they are from support and asks for your code. What do you do?" data-ur="کالر خود کو سپورٹ بتا کر کوڈ مانگتا ہے۔ آپ کیا کریں گے؟">کالر خود کو سپورٹ بتا کر کوڈ مانگتا ہے۔ آپ کیا کریں گے؟</span></p><button type="button" class="opt" data-ok="0"><span data-en="Share it quickly" data-ur="جلدی سے بتا دوں">جلدی سے بتا دوں</span></button><button type="button" class="opt" data-ok="1"><span data-en="End the call and share nothing" data-ur="کال بند کروں، کچھ نہ بتاؤں">کال بند کروں، کچھ نہ بتاؤں</span></button><p class="result" role="status"></p></fieldset><p class="note"><span data-en="Practice only. No points, rewards or saved progress." data-ur="صرف مشق۔ کوئی پوائنٹس، انعام یا محفوظ ریکارڈ نہیں۔">صرف مشق۔ کوئی پوائنٹس، انعام یا محفوظ ریکارڈ نہیں۔</span></p></section>
+</main>
+<nav aria-label="Preview sections / حصے"><a href="#home"><span data-en="Home" data-ur="ہوم">ہوم</span></a><a href="#discover"><span data-en="Discover" data-ur="دریافت">دریافت</span></a><a href="#drop"><span data-en="SK Drop" data-ur="SK ڈراپ">SK ڈراپ</span></a><a href="#challenges"><span data-en="Safety" data-ur="حفاظت">حفاظت</span></a></nav>
+<script>
+(function(){
+"use strict";
+const drops=[["Turn on 2-Step Verification for important accounts.", "اہم اکاؤنٹس پر 2-Step Verification آن کریں۔"], ["Set a screen lock on your phone.", "فون پر اسکرین لاک لگائیں۔"], ["Install apps from trusted stores only.", "صرف قابلِ بھروسا اسٹور سے ایپ انسٹال کریں۔"], ["Review which devices are signed in to your accounts.", "دیکھیں آپ کے اکاؤنٹس کن ڈیوائسز پر لاگ اِن ہیں۔"], ["Back up your important photos and files.", "اہم تصاویر اور فائلوں کا بیک اپ رکھیں۔"], ["Do not enter passwords on a shared device.", "مشترکہ ڈیوائس پر پاس ورڈ نہ ڈالیں۔"], ["Check a message with the sender before sending money.", "پیسے بھیجنے سے پہلے بھیجنے والے سے تصدیق کریں۔"]];
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+let lang="ur",filter="all";
+const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+function apply(){
+  const q=$("#q").value.trim().toLocaleLowerCase();
+  let n=0;
+  $$(".card").forEach(c=>{
+    const text=Array.from(c.querySelectorAll("[data-en]"),e=>e.dataset.en+" "+e.dataset.ur).join(" ").toLocaleLowerCase();
+    const show=(filter==="all"||c.dataset.cat===filter)&&(text+" "+c.dataset.cat).includes(q);
+    c.hidden=!show;
+    if(show)n++;
+  });
+  $("#count").textContent=lang==="ur"?(n?n+" نمونہ کارڈ":"کوئی کارڈ نہیں ملا"):(n?n+" sample card(s)":"No cards found");
+}
+function explain(box){
+  const picked=box.querySelector('[aria-pressed="true"]');
+  if(!picked)return;
+  const ok=picked.dataset.ok==="1";
+  const head=lang==="ur"?(ok?"درست! ":"دوبارہ کوشش کریں۔"):(ok?"Correct! ":"Try again.");
+  box.querySelector(".result").textContent=head+(ok?box.getAttribute("data-why-"+lang):"");
+}
+function setLang(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ur"?"rtl":"ltr";
+  $$("[data-en]").forEach(e=>{e.textContent=e.getAttribute("data-"+lang);});
+  const b=$("#lang");
+  b.textContent=lang==="ur"?"English":"اردو";
+  b.lang=lang==="ur"?"en":"ur";
+  $("#dropText").textContent=drops[day%drops.length][lang==="ur"?1:0];
+  $$(".quiz").forEach(explain);
+  apply();
+  if(typeof refreshLangExtras==="function")refreshLangExtras();
+}
+let refreshLangExtras;
+$("#lang").addEventListener("click",()=>setLang(lang==="ur"?"en":"ur"));
+$("#q").addEventListener("input",apply);
+$$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.filter;
+  $$("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  apply();
+}));
+$$(".opt").forEach(b=>{
+  b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",()=>{
+    const box=b.closest(".quiz");
+    box.querySelectorAll(".opt").forEach(x=>{x.setAttribute("aria-pressed",String(x===b));x.classList.toggle("wrong",x===b&&x.dataset.ok!=="1");});
+    explain(box);
+  });
+});
+setLang("ur");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const intro=$("#intro"),behind=$$(".skiplink,header,main,nav");
+  const close=()=>{if(intro.hidden)return;intro.hidden=true;behind.forEach(e=>{e.inert=false;});};
+  intro.hidden=false;
+  behind.forEach(e=>{e.inert=true;});
+  $("#skip").addEventListener("click",close);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+  setTimeout(close,2000);
+}
+
+/* --- Current-section indicator + nav highlighting (reduces "where am I" confusion) --- */
+const sectionNames={home:["Home","ہوم"],discover:["Discover","دریافت"],drop:["Today's SK Drop","آج کا SK ڈراپ"],challenges:["Cyber Safety Challenges","سائبر سیفٹی چیلنج"]};
+const navLinks=$$("nav a");
+const where=$("#where");
+function setActive(id){
+  navLinks.forEach(a=>{
+    if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  const names=sectionNames[id];
+  if(names&&where)where.textContent=(lang==="ur"?"یہاں: ":"You are in: ")+names[lang==="ur"?1:0];
+}
+const sectionIds=["home","discover","drop","challenges"];
+const io=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(visible)setActive(visible.target.id);
+},{rootMargin:"-40% 0px -50% 0px"});
+sectionIds.forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
+setActive("home");
+
+/* --- Command palette: quick jump to any section from anywhere --- */
+const paletteBtn=$("#paletteBtn"),palette=$("#palette"),palInput=$("#palInput"),palList=$("#palList");
+const destinations=[{id:"home",en:"Home",ur:"ہوم",kw:"home start shuru"},{id:"discover",en:"Discover feed",ur:"دریافت",kw:"search filter tips android safety learn tools"},{id:"drop",en:"Today's SK Drop",ur:"آج کا SK ڈراپ",kw:"daily drop tip"},{id:"challenges",en:"Safety Challenges",ur:"سائبر سیفٹی چیلنج",kw:"quiz challenge link otp"}];
+function renderPalette(filterText){
+  const q=(filterText||"").trim().toLocaleLowerCase();
+  palList.innerHTML="";
+  destinations.filter(d=>!q||(d.en+" "+d.ur+" "+d.kw).toLocaleLowerCase().includes(q)).forEach((d,i)=>{
+    const li=document.createElement("li");
+    const b=document.createElement("button");
+    b.type="button";b.setAttribute("role","option");b.dataset.id=d.id;
+    b.textContent=lang==="ur"?d.ur:d.en;
+    if(i===0)b.dataset.active="true";
+    b.addEventListener("click",()=>jumpTo(d.id));
+    li.appendChild(b);palList.appendChild(li);
+  });
+}
+function jumpTo(id){
+  closePalette();
+  document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+const supportsDialog=typeof palette.showModal==="function";
+function openPalette(){
+  renderPalette("");
+  if(supportsDialog)palette.showModal();else palette.setAttribute("open","");
+  palInput.value="";
+  palInput.focus();
+}
+function closePalette(){
+  if(supportsDialog){if(palette.open)palette.close();}else palette.removeAttribute("open");
+  paletteBtn.focus();
+}
+paletteBtn.addEventListener("click",openPalette);
+$("#palClose").addEventListener("click",closePalette);
+palette.addEventListener("cancel",e=>{e.preventDefault();closePalette();});
+palette.addEventListener("click",e=>{if(e.target===palette)closePalette();});
+palInput.addEventListener("input",()=>renderPalette(palInput.value));
+palInput.addEventListener("keydown",e=>{
+  const opts=$$("#palList button");
+  let idx=opts.findIndex(o=>o.dataset.active==="true");
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    if(idx>-1)delete opts[idx].dataset.active;
+    idx=e.key==="ArrowDown"?Math.min(idx+1,opts.length-1):Math.max(idx-1,0);
+    if(opts[idx]){opts[idx].dataset.active="true";opts[idx].scrollIntoView({block:"nearest"});}
+  }else if(e.key==="Enter"){
+    e.preventDefault();
+    const active=opts.find(o=>o.dataset.active==="true")||opts[0];
+    if(active)jumpTo(active.dataset.id);
+  }
+});
+
+/* --- First-visit coachmark (one-time hint, no repeated nagging) --- */
+try{
+  if(!localStorage.getItem("syk_seen_tour")){
+    const coach=$("#coach");
+    coach.hidden=false;
+    $("#coachOk").addEventListener("click",()=>{coach.hidden=true;localStorage.setItem("syk_seen_tour","1");});
+    setTimeout(()=>{coach.hidden=true;},9000);
+  }
+}catch(e){/* storage unavailable: skip hint, no functional loss */}
+
+/* --- Local-only visit streak: honest count of days THIS browser opened the preview; never synced, never a reward --- */
+try{
+  const today=new Date().toISOString().slice(0,10);
+  const stored=JSON.parse(localStorage.getItem("syk_visits")||"[]");
+  const days=Array.isArray(stored)?stored:[];
+  if(!days.includes(today)){days.push(today);}
+  while(days.length>60)days.shift();
+  localStorage.setItem("syk_visits",JSON.stringify(days));
+  let streak=0,cursor=new Date();
+  const set=new Set(days);
+  while(set.has(cursor.toISOString().slice(0,10))){streak++;cursor.setDate(cursor.getDate()-1);}
+  const streakEl=$("#streak");
+  streakEl.hidden=false;
+  streakEl.textContent=(lang==="ur"?"🔥 مقامی سلسلہ: ":"🔥 Local streak: ")+streak+(lang==="ur"?" دن":"d");
+  streakEl.title=lang==="ur"?"صرف اسی فون/براؤزر میں؛ کوئی اکاؤنٹ یا انعام نہیں۔":"This device/browser only; not an account, not a reward.";
+}catch(e){/* storage unavailable: hide streak, nothing else depends on it */}
+
+/* --- Infinite-style Discover feed: extra demo cards revealed on demand, capped and clearly labelled --- */
+const morePool=[
+["🧹","learn","Clear old app caches","پرانی ایپ کیش صاف کریں","Free up storage and fix small glitches.","اسٹوریج خالی کریں اور چھوٹی خرابیاں ٹھیک کریں۔"],
+["🧾","safety","Check bank alerts, not SMS links","بینک الرٹ چیک کریں، SMS لنک نہیں","Open your banking app directly instead of tapping a text link.","ٹیکسٹ لنک دبانے کے بجائے سیدھا بینکنگ ایپ کھولیں۔"],
+["📶","android","Turn off Wi-Fi auto-connect","Wi-Fi آٹو کنیکٹ بند کریں","Avoid joining unknown open networks automatically.","نامعلوم کھلے نیٹ ورکس سے خودکار کنکشن سے بچیں۔"],
+["🧑‍🏫","learn","Try one new shortcut a week","ہفتے میں ایک نیا شارٹ کٹ سیکھیں","Small habits add up to real skill over time.","چھوٹی عادتیں وقت کے ساتھ اصل مہارت بنتی ہیں۔"],
+["🧰","tools","Keep one note of trusted sites","قابلِ بھروسا سائٹس کی ایک فہرست رکھیں","A short personal list beats searching under pressure.","دباؤ میں تلاش کرنے سے بہتر، اپنی مختصر فہرست رکھیں۔"],
+["🔒","safety","Lock screen notifications","لاک اسکرین نوٹیفکیشنز محدود کریں","Hide message previews so others can't read them over your shoulder.","پیغام کا جھلک چھپائیں تاکہ کوئی دوسرا نہ پڑھ سکے۔"]
+];
+let revealed=0;
+const BATCH=2,CAP=morePool.length;
+const grid=$(".grid");
+function appendBatch(){
+  const slice=morePool.slice(revealed,revealed+BATCH);
+  slice.forEach(([ico,cat,en,ur,den,dur])=>{
+    const li=document.createElement("li");li.className="card";li.dataset.cat=cat;
+    li.innerHTML='<span class="ico" aria-hidden="true">'+ico+'</span><span class="tag"><span data-en="Sample" data-ur="نمونہ">نمونہ</span></span><h3><span data-en="'+en+'" data-ur="'+ur+'">'+ur+'</span></h3><p><span data-en="'+den+'" data-ur="'+dur+'">'+dur+'</span></p>';
+    grid.appendChild(li);
+  });
+  revealed+=slice.length;
+  $$("[data-en]",grid).forEach(e=>{e.textContent=e.getAttribute("data-"+lang);});
+  apply();
+  if(revealed>=CAP){$("#moreBtn").hidden=true;$("#feedEnd").hidden=false;}
+}
+$("#moreBtn").addEventListener("click",appendBatch);
+const feedIo=new IntersectionObserver(es=>{if(es[0].isIntersecting&&revealed<CAP)appendBatch();},{rootMargin:"300px"});
+feedIo.observe($("#feedSentinel"));
+
+/* --- Smart related suggestions based on the active filter --- */
+const relatedPicks={android:["safety","tools"],safety:["android","learn"],learn:["safety","tools"],tools:["android","learn"],all:[]};
+function showRelated(){
+  const box=$("#related"),list=$("#relatedList");
+  if(filter==="all"){box.hidden=true;return;}
+  const cats=relatedPicks[filter]||[];
+  list.innerHTML="";
+  cats.forEach(cat=>{
+    const b=document.createElement("button");b.type="button";b.className="chip";
+    const label={android:["Android tips","اینڈرائیڈ ٹپس"],safety:["Safety tips","حفاظتی ٹپس"],learn:["Learning tips","سیکھنے کے ٹپس"],tools:["Tool tips","ٹولز کے ٹپس"]}[cat];
+    b.textContent=lang==="ur"?label[1]:label[0];
+    b.addEventListener("click",()=>{
+      filter=cat;
+      $$("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.filter===cat)));
+      apply();showRelated();
+    });
+    list.appendChild(b);
+  });
+  box.hidden=cats.length===0;
+}
+$$("[data-filter]").forEach(b=>b.addEventListener("click",showRelated));
+
+refreshLangExtras=function(){
+  const active=navLinks.find(a=>a.hasAttribute("aria-current"));
+  if(active)setActive(active.getAttribute("href").slice(1));
+  try{
+    const streakEl=$("#streak");
+    if(streakEl&&!streakEl.hidden){
+      const m=streakEl.textContent.match(/\d+/);
+      const n=m?m[0]:"0";
+      streakEl.textContent=(lang==="ur"?"🔥 مقامی سلسلہ: ":"🔥 Local streak: ")+n+(lang==="ur"?" دن":"d");
+      streakEl.title=lang==="ur"?"صرف اسی فون/براؤزر میں؛ کوئی اکاؤنٹ یا انعام نہیں۔":"This device/browser only; not an account, not a reward.";
+    }
+  }catch(e){}
+  showRelated();
+};
+refreshLangExtras();
+})();
+</script>
+</body>
+</html>
