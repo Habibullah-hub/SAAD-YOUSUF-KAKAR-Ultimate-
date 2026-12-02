@@ -1,0 +1,63 @@
+/* SYK mobile repair — discovery shelf
+   Fixes the 3-column !important desktop rule leaking into narrow phones. */
+@media (max-width:700px){
+ html body #sk-next-discovery{width:100%!important;max-width:100%!important;overflow:visible!important}
+ html body #sk-next-discovery #skNextGrid,
+ html body #sk-next-discovery .sk-next-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:none!important;
+  grid-auto-flow:row!important;
+  grid-auto-columns:auto!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:visible!important;
+  overflow-x:visible!important;
+  padding:2px 0 8px!important;
+  scroll-snap-type:none!important;
+ }
+ html body #sk-next-discovery #skNextGrid > .sk-next-card,
+ html body #sk-next-discovery .sk-next-grid > .sk-next-card{
+  display:flex!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:15px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  word-break:normal!important;
+  overflow-wrap:anywhere!important;
+  scroll-snap-align:none!important;
+ }
+ html body #sk-next-discovery .sk-next-card > *{
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:anywhere!important;
+ }
+ html body #sk-next-discovery .sk-next-card b{font-size:16px!important;line-height:1.35!important}
+ html body #sk-next-discovery .sk-next-card small{font-size:12px!important;line-height:1.55!important}
+ html body #sk-next-discovery .sk-next-card .sk-next-open{margin-top:4px!important}
+}
+@media(max-width:360px){
+ html body #sk-next-discovery .sk-next-card{padding:13px!important}
+ html body #sk-next-discovery .sk-next-card b{font-size:15px!important}
+}
