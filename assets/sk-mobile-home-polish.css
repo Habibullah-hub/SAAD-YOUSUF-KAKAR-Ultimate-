@@ -108,3 +108,11 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
  .sk-category-card,.sk-featured-grid a{transition:none!important;transform:none!important}
 }
+
+/* Keep the phone viewport free of duplicate fixed-position controls.
+   Home is already available in the persistent five-item bottom navigation. */
+@media(max-width:620px){
+  #skBackTop,
+  body>.back-top,
+  #skNewsVideoLauncherV1{display:none!important}
+}
