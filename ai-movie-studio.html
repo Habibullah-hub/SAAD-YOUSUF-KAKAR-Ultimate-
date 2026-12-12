@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="SYK Cinema AI — plan cinematic stories, characters, scenes, dialogue, sound and music in one mobile-first studio.">
+<meta name="robots" content="noindex,nofollow">
+<title>SYK Cinema AI — SYK Cyber Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263b57;--text:#edf4ff;--muted:#9aabc2;--cyan:#55e4df;--violet:#9c8cff;--pink:#fa83ba;--good:#8ce5b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#183a52 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#29204d 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:var(--cyan)}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:18px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:.12em}.brand span{color:var(--cyan)}.back{color:var(--muted);text-decoration:none}.hero{padding:26px;border:1px solid #31506a;border-radius:24px;background:linear-gradient(120deg,#142d40dd,#211d40dd);box-shadow:0 20px 70px #0005}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:800}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:10px 0}.hero p{max-width:720px;color:#c0cde0;margin:12px 0 0}.tag{display:inline-flex;border:1px solid #44627a;border-radius:99px;padding:5px 10px;color:#c8d8ec;font-size:12px;margin:5px 5px 0 0}.notice{margin:16px 0;padding:13px 15px;border:1px solid #725b36;background:#302716;border-radius:14px;color:#f4d9a4}.notice strong{color:#ffe4a8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.panel{background:linear-gradient(160deg,#111e30,#0e1726);border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}.panel h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted)}label{display:block;font-size:13px;color:#c8d5e7;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #304660;border-radius:12px;background:#091321;color:var(--text);padding:12px;outline:none}textarea{min-height:120px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55e4df22}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;background:linear-gradient(100deg,var(--cyan),#88b8ff);color:#07121e}.btn.secondary{background:#1c2b40;border:1px solid #39516d;color:#eaf2ff}.btn:disabled{opacity:.45;cursor:not-allowed}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.step{font-size:12px;padding:7px 10px;border-radius:9px;background:#142238;color:#b7c8df}.step.active{background:#1c555b;color:#cafff6}.scene{border:1px solid #2a405c;border-radius:14px;padding:13px;margin:10px 0;background:#0b1524}.scene h3{margin:0 0 6px;font-size:15px}.scene p{margin:4px 0;color:#b9c8dc;font-size:13px}.scene small{color:var(--cyan)}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#08111e;border:1px solid #263c56;border-radius:12px;padding:13px;min-height:100px;color:#d8e7fa;font-size:13px}.filelist{font-size:13px;color:#c7d5e7}.filelist div{padding:7px 0;border-bottom:1px solid #24364e}.foot{margin-top:20px;text-align:center;color:#8496ae;font-size:12px}.hidden{display:none!important}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:20px}.wrap{padding:12px 12px 40px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><a class="back" href="./index.html">← SYK Cyber Hub</a><div class="brand">SYK <span>CINEMA AI</span></div></header>
+<section class="hero">
+<div class="eyebrow">YOUR STORY • YOUR STUDIO • YOUR BRAND</div>
+<h1>Turn an idea into a movie plan.</h1>
+<p>Build a screenplay, recurring characters, scene-by-scene storyboard, dialogue, sound design and a production brief — from your phone.</p>
+<div><span class="tag">Mobile-first</span><span class="tag">Urdu + English</span><span class="tag">No coins inside this studio</span><span class="tag">Your projects stay yours</span></div>
+</section>
+<div class="notice"><strong>Honest generation status:</strong> This first studio version creates and exports your movie plan locally. Actual AI video, cloned/character voices and music generation are not connected yet; those require a real model/API or a self-hosted GPU. This page will never pretend a movie was rendered when it was not.</div>
+<div class="steps"><span class="step active">01 • Story</span><span class="step">02 • Characters</span><span class="step">03 • Scenes</span><span class="step">04 • Sound</span><span class="step">05 • Export</span></div>
+<div class="grid">
+<section class="panel">
+<h2>01 — Your movie idea</h2>
+<label for="movieTitle">Movie title</label><input id="movieTitle" maxlength="100" placeholder="e.g. The Last Signal">
+<div class="row"><div><label for="language">Language</label><select id="language"><option>Urdu</option><option>English</option><option>Arabic</option><option>Urdu + English</option></select></div><div><label for="genre">Genre</label><select id="genre"><option>Action</option><option>Drama</option><option>Thriller</option><option>Comedy</option><option>Romance</option><option>Islamic / Inspirational</option><option>Animation</option><option>Fantasy / Sci-Fi</option></select></div></div>
+<div class="row"><div><label for="duration">Target duration</label><select id="duration"><option value="1">1–3 minutes</option><option value="5" selected>5–10 minutes</option><option value="15">15–20 minutes</option><option value="30">30–45 minutes</option><option value="60">Feature film (60–120 minutes)</option></select></div><div><label for="look">Visual style</label><select id="look"><option>Cinematic realism</option><option>3D animation</option><option>Anime</option><option>Documentary</option><option>Historical epic</option><option>Fantasy cinema</option></select></div></div>
+<label for="story">Describe your story</label><textarea id="story" placeholder="Write your idea in Urdu or English. Include the hero, goal, conflict and ending if you know them."></textarea>
+<button class="btn" id="buildBtn" type="button">Build my movie plan</button>
+<p class="muted" id="storyStatus" aria-live="polite">Your text is processed in this browser. Nothing is uploaded by this page.</p>
+</section>
+<section class="panel">
+<h2>02 — Main characters</h2>
+<p class="muted">Add the people or animated characters who should remain visually consistent in every scene.</p>
+<div id="characters">
+<div class="character"><label>Character name</label><input class="charName" placeholder="Hero name"><label>Appearance and personality</label><textarea class="charDesc" placeholder="Age range, clothing, hair, personality, voice style..."></textarea></div>
+</div>
+<button class="btn secondary" id="addCharacter" type="button">＋ Add character</button>
+<h2 style="margin-top:22px">03 — Sound direction</h2>
+<label for="voice">Dialogue / voice direction</label><select id="voice"><option>Natural Urdu narration and dialogue</option><option>English cinematic dialogue</option><option>Arabic narration and dialogue</option><option>No narration — dialogue only</option><option>Silent film — music and effects</option></select>
+<label for="music">Music and sound mood</label><select id="music"><option>Epic orchestral score</option><option>Emotional piano and strings</option><option>Suspense and atmospheric sound</option><option>Action percussion and impacts</option><option>Warm acoustic music</option><option>No background music</option></select>
+</section>
+</div>
+<div class="grid">
+<section class="panel">
+<h2>04 — Storyboard</h2>
+<p class="muted">Generate an editable scene outline from your story. You can refine each shot before exporting.</p>
+<div id="scenes"><p class="muted">Your scene cards will appear here after you build the movie plan.</p></div>
+</section>
+<section class="panel">
+<h2>05 — Production brief</h2>
+<p class="muted">A portable brief for a real video-generation workflow or film editor.</p>
+<div class="output" id="brief">Your production brief will appear here.</div>
+<div class="row" style="margin-top:10px"><button class="btn secondary" id="copyBtn" type="button" disabled>Copy brief</button><button class="btn" id="downloadBtn" type="button" disabled>Download .txt</button></div>
+</section>
+</div>
+<section class="panel" style="margin-top:16px">
+<h2>06 — Your local media bin</h2>
+<p class="muted">Choose reference images, video clips or audio tracks from this phone. This preview only lists selected files; it does not upload or permanently store them.</p>
+<input id="mediaFiles" type="file" accept="image/*,video/*,audio/*" multiple>
+<div class="filelist" id="fileList" aria-live="polite">No files selected.</div>
+</section>
+<p class="foot">SYK CINEMA AI • An original SYK Cyber Hub studio concept. Use only media, voices and music you own or are licensed to use.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let currentBrief='';
+const clean=s=>(s||'').replace(/[<>]/g,'').trim();
+function addCharacter(){
+ const wrap=document.createElement('div');wrap.className='character';
+ const l1=document.createElement('label');l1.textContent='Character name';
+ const name=document.createElement('input');name.className='charName';name.placeholder='Character name';
+ const l2=document.createElement('label');l2.textContent='Appearance and personality';
+ const desc=document.createElement('textarea');desc.className='charDesc';desc.placeholder='Appearance, clothing, personality and voice style...';
+ wrap.append(l1,name,l2,desc);$('characters').append(wrap);
+}
+$('addCharacter').addEventListener('click',addCharacter);
+function makeScenes(story,duration){
+ const sentences=story.split(/(?<=[.!?؟۔])\s+|\n+/).map(clean).filter(Boolean);
+ const count=Math.max(3,Math.min(12,Math.ceil(Number(duration)/3)+2));
+ const source=sentences.length?sentences:[story];
+ return Array.from({length:count},(_,i)=>({title:['Opening image','The world and hero','The challenge','First turning point','Rising tension','A difficult choice','The climax','Resolution','Final image'][i]||'Scene '+(i+1),description:source[Math.min(source.length-1,Math.floor(i*source.length/count))]||'Develop this moment from the story.',shot:['Wide establishing shot','Medium character shot','Close-up reaction','Tracking movement'][i%4]}));
+}
+function build(){
+ const title=clean($('movieTitle').value)||'Untitled SYK Film',story=clean($('story').value);
+ if(story.length<20){$('storyStatus').textContent='Please add a little more story detail (at least 20 characters).';$('story').focus();return;}
+ const chars=[...document.querySelectorAll('.character')].map(c=>({name:clean(c.querySelector('.charName').value),desc:clean(c.querySelector('.charDesc').value)})).filter(c=>c.name||c.desc);
+ const scenes=makeScenes(story,$('duration').value);
+ $('scenes').replaceChildren();
+ scenes.forEach((s,i)=>{
+  const card=document.createElement('article');card.className='scene';
+  const h=document.createElement('h3');h.textContent=String(i+1).padStart(2,'0')+' — '+s.title;
+  const p=document.createElement('p');p.textContent=s.description;
+  const small=document.createElement('small');small.textContent='SHOT: '+s.shot;
+  const edit=document.createElement('textarea');edit.value=s.description;edit.setAttribute('aria-label','Edit scene '+(i+1));
+  edit.addEventListener('input',()=>{s.description=edit.value;refreshBrief();});
+  card.append(h,p,small,edit);$('scenes').append(card);s.editor=edit;
+ });
+ function refreshBrief(){
+  currentBrief=[
+   'SYK CINEMA AI — MOVIE PRODUCTION BRIEF','',
+   'TITLE: '+title,'LANGUAGE: '+$('language').value,'GENRE: '+$('genre').value,'TARGET DURATION: '+$('duration').selectedOptions[0].textContent,'VISUAL STYLE: '+$('look').value,'',
+   'STORY:',story,'','CHARACTERS:',...(chars.length?chars.map(c=>'- '+(c.name||'Unnamed')+': '+(c.desc||'Description needed')):['- Add character details before production.']),'',
+   'VOICE DIRECTION: '+$('voice').value,'MUSIC / SOUND: '+$('music').value,'',
+   'SCENE-BY-SCENE STORYBOARD:',...scenes.flatMap((s,i)=>[(i+1)+'. '+s.title,'   Visual: '+s.description,'   Camera: '+s.shot]),'',
+   'GENERATION NOTE: This is a production brief, not a rendered video. Connect a licensed AI video, voice and music backend to generate media.'
+  ].join('\n');
+  $('brief').textContent=currentBrief;
+ }
+ refreshBrief();$('copyBtn').disabled=false;$('downloadBtn').disabled=false;
+ $('storyStatus').textContent='Movie plan created locally: '+scenes.length+' editable scenes. No AI video has been rendered.';
+}
+$('buildBtn').addEventListener('click',build);
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentBrief);$('copyBtn').textContent='Copied';}catch(e){$('copyBtn').textContent='Select and copy text';}});
+$('downloadBtn').addEventListener('click',()=>{const blob=new Blob([currentBrief],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='SYK-Cinema-AI-production-brief.txt';a.click();URL.revokeObjectURL(url);});
+$('mediaFiles').addEventListener('change',e=>{const files=[...e.target.files];$('fileList').replaceChildren();if(!files.length){$('fileList').textContent='No files selected.';return;}files.forEach(f=>{const d=document.createElement('div');d.textContent=f.name+' • '+Math.round(f.size/1024)+' KB • '+f.type;$('fileList').append(d);});});
+})();
+</script>
+</body>
+</html>
