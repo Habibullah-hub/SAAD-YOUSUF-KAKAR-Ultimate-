@@ -1,0 +1,118 @@
+/* SYK Cyber Hub — mobile home correction layer
+   Visual-only: preserves content, routes, auth, Supabase and all existing interactions. */
+:root{
+  --syk-mobile-bg:#07111d;
+  --syk-mobile-panel:#101e2d;
+  --syk-mobile-panel-2:#14283a;
+  --syk-mobile-line:rgba(116,190,211,.22);
+  --syk-mobile-mint:#63e7d0;
+  --syk-mobile-blue:#62b7ef;
+}
+html{scroll-padding-top:112px!important;scroll-padding-bottom:100px!important}
+body{overflow-x:hidden}
+.wrap{min-width:0}
+.sk-discovery{
+  width:min(1240px,calc(100% - 28px));
+  margin:16px auto 10px!important;
+  padding:clamp(15px,3vw,24px)!important;
+  border:1px solid var(--syk-mobile-line)!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(16,34,51,.98),rgba(8,19,32,.98))!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.2)!important;
+}
+.sk-discovery-head{align-items:flex-start!important;gap:12px!important;margin-bottom:15px!important}
+.sk-discovery-head h2{font-size:clamp(21px,5vw,29px)!important;line-height:1.2!important}
+.sk-discovery-head p{font-size:12px!important;line-height:1.55!important}
+.sk-live-pill{flex:none}
+.sk-interest-mix{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+  margin:14px 0!important;
+  padding:14px!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,#12293a,#101b2c)!important;
+}
+.sk-interest-copy h3{font-size:16px!important;line-height:1.35!important}
+.sk-interest-copy p{font-size:12px!important}
+.sk-interest-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+.sk-interest-chip,.sk-interest-reset{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;min-height:42px!important;padding:8px 9px!important;
+  border-radius:10px!important;font-size:11px!important;line-height:1.3!important;
+  white-space:normal!important;text-align:center!important;
+}
+.sk-interest-status{font-size:10px!important;line-height:1.5!important}
+.sk-category-grid,.sk-universal-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+}
+.sk-category-card{
+  min-width:0!important;min-height:132px!important;padding:12px!important;
+  border-radius:13px!important;background:linear-gradient(145deg,#172e43,#101d2e)!important;
+}
+.sk-category-icon{width:38px!important;height:38px!important;font-size:20px!important}
+.sk-category-card b{font-size:12px!important;line-height:1.35!important}
+.sk-category-card small{font-size:10px!important;line-height:1.45!important}
+.sk-card-arrow{font-size:10px!important}
+.sk-home-shortcuts{gap:7px!important}
+.sk-home-shortcuts button{min-height:40px!important;padding:8px 10px!important;border-radius:9px!important;font-size:10px!important}
+.sk-featured-section{padding-top:10px!important}
+.sk-featured-grid{grid-template-columns:1fr!important;gap:8px!important}
+.sk-featured-grid a{
+  min-width:0!important;min-height:68px!important;padding:11px!important;
+  grid-template-columns:42px minmax(0,1fr)!important;
+  border-radius:12px!important;background:linear-gradient(145deg,#14283a,#0e1b2a)!important;
+}
+.sk-featured-grid a>span{width:38px!important;height:38px!important;font-size:19px!important}
+.sk-featured-grid b{font-size:12px!important;line-height:1.35!important}
+.sk-featured-grid small{font-size:10px!important;line-height:1.4!important}
+#sk-next-discovery .section-head{align-items:flex-start!important;flex-wrap:wrap!important}
+#skShuffleDiscoveries{min-height:40px!important;padding:8px 11px!important;font-size:11px!important}
+#skNextGrid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
+#skNextGrid>*{min-width:0!important;max-width:100%!important}
+#apps .resource-grid{grid-template-columns:1fr!important;gap:9px!important}
+#apps>.tile.resource{
+  display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;gap:5px 11px!important;
+  min-width:0!important;min-height:88px!important;margin:8px 0!important;
+  padding:12px!important;border:1px solid var(--syk-mobile-line)!important;
+  border-radius:13px!important;background:linear-gradient(145deg,#14283a,#0d1b2a)!important;
+}
+#apps>.tile.resource>.tag{grid-column:2!important;grid-row:1!important;justify-self:start!important}
+#apps>.tile.resource h3{grid-column:2!important;grid-row:1!important;align-self:end!important;font-size:13px!important;line-height:1.35!important;white-space:normal!important}
+#apps>.tile.resource p{grid-column:2!important;grid-row:2!important;font-size:10px!important;line-height:1.45!important}
+#apps>.tile.resource .arrow{grid-column:2!important;grid-row:3!important;justify-self:start!important;font-size:10px!important}
+#apps .section-head{margin-top:16px!important}
+.section{scroll-margin-top:112px!important}
+.sk-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.sk-bottom-nav a,.sk-bottom-nav button{min-width:0!important;white-space:nowrap!important}
+#skNewsVideoLauncherV1{display:none!important}
+#skAppActions.sk-pwa-actions{left:10px!important;right:10px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important}
+@media(min-width:621px){
+ .sk-interest-mix{grid-template-columns:minmax(210px,.72fr) minmax(0,1.8fr)!important}
+ .sk-interest-controls{display:flex!important}
+ .sk-category-grid,.sk-universal-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .sk-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #skNextGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #apps .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #skNewsVideoLauncherV1{display:inline-flex!important}
+}
+@media(max-width:380px){
+ .sk-discovery{width:calc(100% - 20px)!important;padding:12px!important}
+ .sk-discovery-head{display:block!important}
+ .sk-live-pill{margin-top:8px}
+ .sk-interest-controls{grid-template-columns:1fr 1fr!important}
+ .sk-category-grid,.sk-universal-grid{grid-template-columns:1fr 1fr!important}
+ .sk-category-card{min-height:124px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .sk-category-card,.sk-featured-grid a{transition:none!important;transform:none!important}
+}
+
+/* Keep the phone viewport free of duplicate fixed-position controls.
+   Home is already available in the persistent five-item bottom navigation. */
+@media(max-width:620px){
+  #skBackTop,
+  body>.back-top,
+  #skNewsVideoLauncherV1{display:none!important}
+}
